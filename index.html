@@ -1676,24 +1676,24 @@ function sparkMini(serie,up){
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="width:100%;height:${H}px;display:block;margin-top:8px"><polyline points="${pts}" fill="none" stroke="${cor}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
 }
 function telaMercado(v){
-  head('Mercado','Preços e o porquê');
-  let h=`<div class="note warn" style="margin:0 0 14px">⚠️ <b>Dados de exemplo.</b> Na versão final, os preços vêm automático (CEPEA pra @, bolsa pros grãos) e o "porquê" de um resumo das notícias do dia.</div>`;
-  MERCADO.forEach(m=>{
-    const up=m.varSem>=0, cor=up?'var(--verde)':'var(--sangue)';
-    h+=`<div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
-        <div><div style="font-weight:600;font-size:16px">${m.emoji} ${m.nome}</div><div style="font-size:12px;color:var(--muted)">${m.unidade}</div></div>
-        <div style="text-align:right">
-          <div class="num" style="font-size:21px;font-weight:600">R$ ${dec(m.preco,2)}</div>
-          <div style="font-size:13px;color:${cor};font-weight:600">${up?'▲':'▼'} ${dec(Math.abs(m.varSem),1)}% <span style="color:var(--muted);font-weight:400">na semana</span></div>
-        </div>
-      </div>
-      ${sparkMini(m.serie,up)}
-      <div class="note info" style="margin-top:8px"><b>Por quê:</b> ${m.porque}</div>
-    </div>`;
-  });
-  h+=`<div class="hint" style="text-align:center;margin-top:4px">Atualizado hoje (exemplo) · fontes: CEPEA/ESALQ e B3. Preços podem ter atraso e variar por região.</div>`;
-  v.innerHTML=h;
+  head('Preços & mercado','Boi gordo · CEPEA/ESALQ');
+  v.innerHTML=`<div class="note info" style="margin:0 0 14px">Preço de referência do <b>boi gordo (@)</b> — indicador <b>CEPEA/ESALQ (São Paulo)</b>. É a régua que o mercado usa; sua região costuma acompanhar, com uma diferença pra mais ou pra menos.</div>
+  <div class="card" style="padding:12px 10px">
+    <iframe id="cepea-frame" title="Cotação do boi gordo — CEPEA" style="width:100%;border:0;height:150px;display:block"></iframe>
+  </div>
+  <div class="hint" style="text-align:center;margin-top:10px;line-height:1.5">Fonte: CEPEA/ESALQ · atualiza nos dias úteis · precisa de internet pra carregar.</div>`;
+  const html='<!doctype html><html><head><meta charset="utf-8"><base target="_blank"></head>'
+    +'<body style="margin:0;font-family:arial,helvetica,sans-serif">'
+    +'<script type="text/javascript" src="https://cepea.org.br/br/widgetproduto.js.php?fonte=arial&tamanho=13&largura=320px&corfundo=E3EBDD&cortexto=16190F&corlinha=F2F3EE&id_indicador%5B%5D=2"><\/script>'
+    +'</body></html>';
+  const f=document.getElementById('cepea-frame');
+  if(f){
+    f.srcdoc=html;
+    let n=0;
+    const fit=()=>{try{const d=f.contentDocument;if(d&&d.body&&d.body.scrollHeight>20)f.style.height=(d.body.scrollHeight+6)+'px';}catch(e){}};
+    f.addEventListener('load',fit);
+    const iv=setInterval(()=>{fit();if(++n>24)clearInterval(iv);},300);
+  }
 }
 function telaConfig(v){
   head('Ajustes','Parâmetros gerais');
