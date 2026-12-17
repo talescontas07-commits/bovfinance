@@ -326,8 +326,8 @@ function telaHome(v){
   <button class="act ghost" style="margin-top:9px" onclick="go('calcCompra')">🧮 Vale a pena comprar um lote?</button>
   <button class="act ghost" style="margin-top:9px" onclick="go('mercado')">📊 Preços & mercado</button>
   <button class="act ghost sm" style="margin-top:9px" onclick="go('config')">Ajustes</button>
-  <div style="margin-top:64px;padding-top:14px;border-top:1px solid var(--areia)">
-    <button class="act ghost danger sm" style="opacity:.5" onclick="faxinaInicial()">🧹 Zerar tudo (temporário)</button>
+  <div style="margin-top:40px;padding-top:14px;border-top:1px solid var(--areia);text-align:center">
+    <div class="hint" style="font-size:11.5px;line-height:1.5">Ferramenta de estimativa. Confira seus números antes de decidir.</div>
   </div>`;
   v.innerHTML=h;
 }
@@ -1418,7 +1418,7 @@ function ccUnit(){return ccModoCompra==='arroba'?'/@':ccModoCompra==='kg'?'/kg':
 function telaCalcCompra(v){
   head('Vale a pena comprar?','Simulação de compra de lote');
   v.innerHTML=`
-  <div class="note info" style="margin:0 0 14px">Simule um lote que te ofereceram: quanto pagar, como engordar e se fecha a conta. Nada aqui é salvo — é só pra decidir.</div>
+  <div class="note info" style="margin:0 0 14px">Simule um lote que te ofereceram: quanto pagar, como engordar e se fecha a conta. Nada aqui é salvo — é só pra decidir. Os valores são estimativa; confira antes de fechar negócio.</div>
   <div class="card">
     <div class="eyebrow" style="margin:0 0 8px">O lote oferecido</div>
     <label>Peso médio por cabeça (kg)</label><input id="cc-peso" type="number" placeholder="ex: 300" oninput="ccCalc()">
