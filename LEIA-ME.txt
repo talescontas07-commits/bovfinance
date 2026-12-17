@@ -1,0 +1,54 @@
+BovFinance (Arroba) — como pôr no celular pelo GitHub
+=====================================================
+
+O que tem nesta pasta:
+  index.html            -> o app
+  manifest.webmanifest  -> deixa ele "instalável"
+  sw.js                 -> faz funcionar offline
+  icon-192.png / icon-512.png / apple-touch-icon.png -> o ícone (@)
+
+IMPORTANTE: suba os 6 arquivos SOLTOS na raiz do repositório
+(NÃO suba a pasta inteira dentro de outra pasta).
+
+
+PASSO A PASSO
+-------------
+
+1) No GitHub, crie um repositório novo.
+   - Nome: bovfinance (ou o que quiser)
+   - Deixe PÚBLICO (o GitHub Pages grátis só funciona em repo público).
+     Obs: o app não guarda dado nenhum no servidor — cada celular guarda
+     os lotes só nele. Então público aqui é só o "molde" do app.
+
+2) Suba os arquivos:
+   - Na página do repo: "Add file" -> "Upload files"
+   - Arraste os 6 arquivos desta pasta
+   - Clique em "Commit changes"
+
+3) Ligue o GitHub Pages:
+   - No repo: Settings -> Pages
+   - Em "Branch": escolha  main  e pasta  / (root)
+   - Save
+
+4) Espere 1 a 2 minutos. O endereço vai ficar assim:
+   https://SEU-USUARIO.github.io/bovfinance/
+
+5) Abra esse endereço NO CELULAR:
+   - Android (Chrome): menu (3 pontinhos) -> "Instalar app" / "Adicionar à tela inicial"
+   - iPhone (Safari):  botão compartilhar -> "Adicionar à Tela de Início"
+
+6) Pronto! Vai aparecer o ícone do @ na tela.
+   Abre em tela cheia (sem barra do navegador) e funciona offline.
+
+
+COMO ATUALIZAR DEPOIS
+---------------------
+Quando eu te mandar um index.html novo:
+  1) Suba o index.html novo (substitui o antigo)
+  2) Abra o arquivo sw.js e troque a versão:
+        const CACHE = 'bovfinance-v1';   ->   'bovfinance-v2'
+     (na próxima vez, v3, e assim por diante)
+  3) Commit. No celular, feche e abra o app -> ele pega a versão nova.
+
+Sem trocar essa versão no sw.js, o celular pode continuar mostrando a
+versão velha (porque ele guarda em cache pra funcionar offline).
