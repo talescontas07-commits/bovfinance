@@ -1,7 +1,7 @@
 /* BovFinance · service worker
    AO ATUALIZAR O APP: troque o número da versão abaixo (v1 -> v2 -> v3...)
    pra forçar o celular a baixar a versão nova. */
-const CACHE = 'bovfinance-v5';
+const CACHE = 'bovfinance-v6';
 const ASSETS = [
   './',
   './index.html',
